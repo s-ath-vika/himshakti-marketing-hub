@@ -23,28 +23,28 @@ export default function App() {
   const [theme, setTheme] = useState('light');
   const [editingLogItem, setEditingLogItem] = useState(null);
 
-  const [isAuthenticated, setIsAuthenticated] = useState(() => {
-    const token = localStorage.getItem('token');
-    return !!token;
+  const [user, setUser] = useState(() => {
+    const savedUser = localStorage.getItem('user');
+    return savedUser ? JSON.parse(savedUser) : null;
   });
 
   const handleLoginSuccess = (token, userData) => {
     localStorage.setItem('token', token);
     localStorage.setItem('user', JSON.stringify(userData));
-    setIsAuthenticated(true);
+    setUser(userData); 
   };
 
   const handleLogout = () => {
     localStorage.removeItem('token');
     localStorage.removeItem('user');
-    setIsAuthenticated(false);
+    setUser(null); 
   };
 
   return (
     <ErrorBoundary>
     <BrowserRouter>
       <div className={`min-h-screen flex flex-col bg-slate-50 text-slate-900 overflow-x-hidden ${theme === 'dark' ? 'dark bg-slate-950 text-slate-100' : ''}`}>
-        <Navbar theme={theme} setTheme={setTheme} authState={isAuthenticated} onLogout={handleLogout} />
+        <Navbar theme={theme} setTheme={setTheme} authState={user} onLogout={handleLogout} />
         
         <div className="flex-grow">
           <Routes>
@@ -54,7 +54,7 @@ export default function App() {
             />
             <Route path="/about" element={<About />} />
             <Route path="/contact" element={<Contact />} />
-            <Route path="/login" element={<Login onLoginSuccess={handleLoginSuccess} authState={isAuthenticated} />} />
+            <Route path="/login" element={<Login onLoginSuccess={handleLoginSuccess} authState={user} />} />
             
             
             {/* 🔒 PROTECTED FRONTEND PAGES MANAGED BY PROTECTED ROUTE GUARDS */}

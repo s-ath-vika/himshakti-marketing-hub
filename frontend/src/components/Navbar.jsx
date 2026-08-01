@@ -72,7 +72,13 @@ export default function Navbar({ theme, setTheme, authState, onLogout }) {
             </button>
 
             {/* Desktop Auth Button */}
-            <div className="hidden md:block">
+            <div className="hidden md:flex items-center gap-3">
+              {authState && (
+                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+                  <span>👤</span>
+                  <span>@{authState.username || authState.fullName || 'Operator'}</span>
+                </span>
+              )}
               {authState ? (
                 <Button
                   variant="outline"
@@ -154,7 +160,13 @@ export default function Navbar({ theme, setTheme, authState, onLogout }) {
                 Saved Logs
               </Link>
 
-              <div className="pt-2">
+              <div className="pt-2 space-y-2">
+                {authState && (
+                  <div className="flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-bold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+                    <span>👤</span>
+                    <span>@{authState.username || authState.fullName || 'Operator'}</span>
+                  </div>
+                )}
                 {authState ? (
                   <Button
                     variant="outline"
