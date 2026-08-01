@@ -283,7 +283,7 @@ app.post('/api/ai/generate-description', requireAuth, async (req, res, next) => 
 // CRUD ROUTE 1: GET All Core Ledger Listings
 app.get('/api/descriptions', requireAuth, async (req, res, next) => {
   try {
-    const recordsLog = await Description.find().sort({ createdAt: -1 });
+    const recordsLog = await Description.find({ createdBy: req.user._id }).sort({ createdAt: -1 });
     res.status(200).json(recordsLog);
   } catch (error) { next(error); }
 });
@@ -345,6 +345,7 @@ app.get('/api/descriptions/search', requireAuth, async (req, res, next) => {
   try {
     const searchQuery = new RegExp(req.query.q, 'i');
     const filteredRecords = await Description.find({
+      createdBy: req.user._id,
       $or: [{ name: searchQuery }, { ingredients: searchQuery }]
     }).sort({ createdAt: -1 });
     res.status(200).json(filteredRecords);
