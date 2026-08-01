@@ -26,6 +26,7 @@ export default function Login({ onLoginSuccess }) {
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [toastMessage, setToastMessage] = useState('');
   const [errors, setErrors] = useState({});
+  const [isProcessing, setIsProcessing] = useState(false);
 
   const [loginData, setLoginData] = useState({ email: '', password: '' });
   const [signUpData, setSignUpData] = useState({ username: '', fullName: '', email: '', password: '', confirmPassword: '' });
@@ -74,6 +75,10 @@ export default function Login({ onLoginSuccess }) {
         setErrors({ general: "Identity values must be completed." });
         return;
       }
+
+      setIsProcessing(true);
+      setToastMessage('Waking server & authenticating...');
+
       try {
         const res = await fetch(`${API_BASE_URL}/api/auth/login`, {
           method: 'POST',
@@ -89,6 +94,8 @@ export default function Login({ onLoginSuccess }) {
         setTimeout(() => navigate('/dashboard'), 1200);
       } catch (err) {
         setToastMessage(err.message);
+      }finally {
+        setIsProcessing(false);
       }
     } else {
       if (signUpData.password.length < 8) {
@@ -103,6 +110,9 @@ export default function Login({ onLoginSuccess }) {
         setErrors({ general: "All fields are required." });
         return;
       }
+
+      setIsProcessing(true);
+      setToastMessage('Waking server & registering account...');
 
       try {
         const res = await fetch(`${API_BASE_URL}/api/auth/register`, {
@@ -129,6 +139,8 @@ export default function Login({ onLoginSuccess }) {
         }, 1500);
       } catch (err) {
         setToastMessage(err.message);
+      } finally {
+        setIsProcessing(false);
       }
     }
   };
@@ -210,10 +222,16 @@ export default function Login({ onLoginSuccess }) {
             {errors.general && <p className="text-xs text-red-500 font-semibold mt-2">{errors.general}</p>}
 
             <div className="pt-2 space-y-3">
-              <Button variant="primary" size="lg" type="submit" className="w-full  py-3 text-sm font-bold tracking-wide">
-                {isSignUp ? 'Complete Registration' : 'Initialize Session Entry'}
+              <Button variant="primary" size="lg" type="submit" disabled={isProcessing}  className="w-full  py-3 text-sm font-bold tracking-wide">
+                {isProcessing ? (
+                  <>
+                    <span className="animate-spin h-4 w-4 border-2 border-slate-950 border-t-transparent rounded-full"></span>
+                    Connecting to Server...
+                  </>
+                ) : (
+                  isSignUp ? 'Complete Registration' : 'Initialize Session Entry'
+                )}
               </Button>
-
               <div className="relative flex py-2 items-center">
                 <div className="flex-grow border-t border-slate-200 dark:border-slate-800"></div>
                 <span className="flex-shrink mx-4 text-[10px] text-slate-500 uppercase font-bold tracking-widest">
@@ -225,8 +243,9 @@ export default function Login({ onLoginSuccess }) {
              
               <button 
                 type="button" 
+                disabled={isProcessing}
                 onClick={() => handleOAuthTrigger('Google')} 
-                className="w-full flex items-center justify-center gap-3 py-3 px-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 text-sm font-bold transition-all cursor-pointer shadow-sm"
+                className="w-full flex items-center justify-center gap-3 py-3 px-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 text-sm font-bold transition-all cursor-pointer shadow-sm disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 <svg className="w-4 h-4" viewBox="0 0 24 24">
                   <path fill="currentColor" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
