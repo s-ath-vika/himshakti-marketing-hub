@@ -2,38 +2,54 @@ import 'react-router-dom';
 
 export default function About() {
   const features = [
-    { title: "Localized Engine", desc: "Customized for the regional operational workflows of HimShakti food processing units." },
-    { title: "Dynamic Templating", desc: "Transforms ingredient inputs and parameters into market-ready ecommerce copies." },
-    { title: "Historical Ledger", desc: "Complete database operations to tracking, update, and manage generated catalog logs." },
-    { title: "Context Tone Grid", desc: "Switches copywriting outputs dynamically across Premium, Traditional, and Health tones." }
+    { title: "Gemini AI Engine", desc: "Powered by Google Gemini (gemini-3.1-flash-lite) to craft high-converting Amazon listing copy." },
+    { title: "Dynamic Variation Seeds", desc: "Generates unique sentence hooks, vocabulary, and angles on every re-compilation cycle." },
+    { title: "Context Tone Selector", desc: "Switches copywriting output dynamically across Premium, Traditional, and Health-Focused tones." },
+    { title: "Editable Output Workspace", desc: "Allows ground staff to review, manually edit, and copy formatted text to the clipboard." },
+    { title: "Cloud Database CRUD", desc: "Full MongoDB Atlas persistence to create, read, update, and delete saved catalog listings." },
+    { title: "Protected Auth Security", desc: "Secures dashboard access and user-scoped data using stateless JWT Bearer token authentication." }
   ];
 
   const techStack = [
     { Category: "Frontend Architecture", Stack: "React.js, Tailwind CSS, React Router DOM" },
     { Category: "Backend Infrastructure", Stack: "Express.js, Node.js REST API Cluster" },
     { Category: "Database Tier", Stack: "MongoDB Atlas Cloud Storage using Mongoose ODM" },
-    { Category: "State & Controls", Stack: "Asynchronous Fetch Architecture & Context Sync" }
+    { Category: "AI Engine", Stack: "Google Gemini API (gemini-3.1-flash-lite)" },
+    { Category: "Security & Auth", Stack: "JWT Bearer Tokens, Bcrypt Password Hashing" },
+    { Category: "Resilience & Polish", Stack: "React Error Boundary, Responsive Design (375px - 1440px)" }
+  ];
+
+  const operationalSteps = [
+    { step: "Step 1", title: "Sign In / Register", desc: "Create an account or log in to receive a secure JWT token for your session." },
+    { step: "Step 2", title: "Input Attributes", desc: "Enter product name, ingredients, weight, features, and pick a brand tone on the Dashboard." },
+    { step: "Step 3", title: "Generate & Edit", desc: "Click Generate to invoke the AI pipeline, re-compile variations, or manually adjust the generated text." },
+    { step: "Step 4", title: "Save & Manage", desc: "Save the description to your database ledger, edit existing records, or manage them in History." }
   ];
 
   return (
-    <main className="max-w-4xl mx-auto px-4 py-16 min-h-[60vh] space-y-8">
+    <main className="max-w-4xl mx-auto px-4 py-16 min-h-[60vh] space-y-8 text-left">
+      
+      {/* 🚀 MAIN TITLE & OVERVIEW CARD */}
       <div className="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm space-y-6 dark:bg-slate-900 dark:border-slate-800 transition-colors">
         <div className="border-b border-slate-100 dark:border-slate-800 pb-3">
           <h1 className="text-3xl font-black text-slate-900 tracking-tight dark:text-white">
-            Empowering Grassroots Micro Enterprises - ShaktiScribe
+            ShaktiScribe: Smart Descriptor and Variation Engine
           </h1>
         </div>
         
         <p className="text-base md:text-lg text-slate-600 leading-relaxed dark:text-slate-300">
-          ShaktiScribe is engineered specifically to eliminate digital marketing friction for localized MSMEs. By transforming production specifications into polished online storefront copy, we allow remote manufacturing operations to preserve standard brand consistency, accelerate product onboarding, and optimize catalog indexing efficiency across modern open marketplaces.
+          ShaktiScribe is an AI-powered e-commerce listing generator specifically built for <strong>HimShakti</strong>, a grassroots organic food processing enterprise based out of Uttarakhand. By transforming raw mountain ingredients and product metrics into compelling, Amazon-ready descriptions, the platform eliminates copywriting bottlenecks, standardizes regional brand identity, and accelerates marketplace catalog onboarding.
         </p>
         
         <div className="p-4 bg-amber-50 border-l-4 border-amber-500 rounded-r-xl text-amber-900 text-sm dark:bg-amber-950/30 dark:text-amber-200 dark:border-amber-600">
-          <strong>Strategic Alignment:</strong> Tailored directly for the unique logistical and operational requirements of the HimShakti Food Processing Unit.
+          <strong>Strategic Alignment:</strong> Custom-built to solve digital marketing friction and scale e-commerce visibility for HimShakti's Uttarakhand food products.
         </div>
       </div>
 
+      {/* ⚡ FEATURES & TECH STACK GRID */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        
+        {/* COLUMN 1: FEATURES */}
         <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm dark:bg-slate-900 dark:border-slate-800 transition-colors space-y-4">
           <h2 className="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
             ✨ Core Operational Features
@@ -48,6 +64,7 @@ export default function About() {
           </div>
         </div>
 
+        {/* COLUMN 2: TECH STACK */}
         <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm dark:bg-slate-900 dark:border-slate-800 transition-colors space-y-4">
           <h2 className="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
             💻 Production Tech Stack
@@ -71,8 +88,28 @@ export default function About() {
             </table>
           </div>
         </div>
+
       </div>
 
+      {/* 📖 HOW TO USE THE WEBSITE (OPERATIONAL GUIDE CARD) */}
+      <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm dark:bg-slate-900 dark:border-slate-800 transition-colors space-y-4">
+        <h2 className="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
+          📖 How to Use the Platform
+        </h2>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          {operationalSteps.map((s, i) => (
+            <div key={i} className="p-3 bg-slate-50 dark:bg-slate-800/50 rounded-xl border border-slate-100 dark:border-slate-800/80 space-y-1">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-500 dark:text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded">
+                {s.step}
+              </span>
+              <h3 className="text-sm font-bold text-slate-900 dark:text-white pt-1">{s.title}</h3>
+              <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">{s.desc}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* 🐙 GITHUB CONTRIBUTION CARD (EXACT ORIGINAL STRUCTURE INTACT) */}
       <div className="bg-slate-900 border border-slate-900 rounded-2xl p-6 text-center space-y-4">
         <h3 className="text-lg font-bold text-white">Want to scale this repository framework?</h3>
         <p className="text-xs text-slate-400 max-w-xl mx-auto">
@@ -92,6 +129,7 @@ export default function About() {
           </a>
         </div>
       </div>
+
     </main>
   );
 }
