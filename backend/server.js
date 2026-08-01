@@ -32,9 +32,9 @@ mongoose.connect(process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/shaktiscrib
 
 // 🛡️ SECURITY BARRIERS: ORIGIN CORALS & FLOOD CONTROL GATES
 const allowedOrigins = [
+  'http://localhost:5000',
   'http://localhost:5173',
-  'https://shaktiscribe.vercel.app/',            
-  'https://shaktiscribe-frontend.vercel.app'
+  'https://shaktiscribe.vercel.app',            
 ];
 
 app.use(cors({
