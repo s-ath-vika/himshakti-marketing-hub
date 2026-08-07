@@ -90,7 +90,7 @@ export default function Home({ onSelectProductToEdit }) {
             <p className="text-sm text-slate-500 dark:text-slate-400 text-center md:text-left">
               {isLoggedIn 
                 ? "Your recently computed product descriptions and listing context records." 
-                : "AI-powered product description engine designed for HimShakti's Uttarakhand organic product range."}
+                : "AI-powered product description engine designed for HimShakti's organic product range."}
             </p>
           </div>
 

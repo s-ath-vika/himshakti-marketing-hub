@@ -171,17 +171,17 @@ export default function Login({ onLoginSuccess }) {
               <>
                 <div className="space-y-1">
                   <label className="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wide">Username Handle</label>
-                  <input type="text" placeholder="e.g., himshakti_admin" value={signUpData.username} onChange={(e) => setSignUpData({...signUpData, username: e.target.value})} className="w-full px-4 py-3 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-slate-900 dark:text-white text-sm focus:outline-none focus:border-emerald-500 transition-colors" />
+                  <input type="text" placeholder="e.g., himshakti_123" value={signUpData.username} onChange={(e) => setSignUpData({...signUpData, username: e.target.value})} className="w-full px-4 py-3 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-slate-900 dark:text-white text-sm focus:outline-none focus:border-emerald-500 transition-colors" />
                 </div>
 
                 <div className="space-y-1">
                   <label className="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wide">Full Identity Name</label>
-                  <input type="text" placeholder="e.g., Satvika Intern" value={signUpData.fullName} onChange={(e) => setSignUpData({...signUpData, fullName: e.target.value})} className="w-full px-4 py-3 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-slate-900 dark:text-white text-sm focus:outline-none focus:border-emerald-500 transition-colors" />
+                  <input type="text" placeholder="Enter your full name" value={signUpData.fullName} onChange={(e) => setSignUpData({...signUpData, fullName: e.target.value})} className="w-full px-4 py-3 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-slate-900 dark:text-white text-sm focus:outline-none focus:border-emerald-500 transition-colors" />
                 </div>
 
                 <div className="space-y-1">
-                  <label className="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wide">Corporate Email</label>
-                  <input type="email" placeholder="name@himshakti.org" value={signUpData.email} onChange={(e) => setSignUpData({...signUpData, email: e.target.value})} className="w-full px-4 py-3 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-slate-900 dark:text-white text-sm focus:outline-none focus:border-emerald-500 transition-colors" />
+                  <label className="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wide">Email</label>
+                  <input type="email" placeholder="Enter your email" value={signUpData.email} onChange={(e) => setSignUpData({...signUpData, email: e.target.value})} className="w-full px-4 py-3 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-slate-900 dark:text-white text-sm focus:outline-none focus:border-emerald-500 transition-colors" />
                 </div>
                 
                 <div className="space-y-1 relative">
@@ -205,8 +205,8 @@ export default function Login({ onLoginSuccess }) {
             ) : (
               <>
                 <div className="space-y-1">
-                  <label className="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wide">Registered Corporate Email</label>
-                  <input type="email" placeholder="Enter registration email" value={loginData.email} onChange={(e) => setLoginData({...loginData, email: e.target.value})} className="w-full px-4 py-3 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-slate-900 dark:text-white text-sm focus:outline-none focus:border-emerald-500 transition-colors" />
+                  <label className="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wide">Registered Email</label>
+                  <input type="email" placeholder="Enter your registered email" value={loginData.email} onChange={(e) => setLoginData({...loginData, email: e.target.value})} className="w-full px-4 py-3 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-slate-900 dark:text-white text-sm focus:outline-none focus:border-emerald-500 transition-colors" />
                 </div>
 
                 <div className="space-y-1 relative">
@@ -260,7 +260,7 @@ export default function Login({ onLoginSuccess }) {
 
           <div className="mt-6 text-center">
             <button type="button" onClick={() => { setIsSignUp(!isSignUp); setErrors({}); setToastMessage(''); }} className="text-xs font-bold text-emerald-600 dark:text-emerald-400 hover:text-emerald-500 transition-colors cursor-pointer">
-              {isSignUp ? 'Already registered? Return to Gate Entry' : 'Need credentials? Establish fresh tracking context'}
+              {isSignUp ? 'Already registered? Return to Login Portal' : 'Need credentials? Click here to register new account'}
             </button>
           </div>
         </div>

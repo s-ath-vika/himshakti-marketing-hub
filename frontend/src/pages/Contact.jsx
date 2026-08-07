@@ -74,14 +74,14 @@ export default function Contact() {
         <form onSubmit={handleMessageSubmit} className="space-y-4">
           <Input 
             label="Corporate / Personal Identity" 
-            placeholder="Your name" 
+            placeholder="Enter your name" 
             value={formData.name} 
             onChange={(e) => handleInputChange('name', e.target.value)}
             error={errors.name}
           />
           <Input 
             label="Electronic Mail Configuration" 
-            placeholder="yourname@domain.com" 
+            placeholder="Enter your email" 
             type="email"
             value={formData.email} 
             onChange={(e) => handleInputChange('email', e.target.value)}
@@ -109,7 +109,7 @@ export default function Contact() {
               disabled={isSubmitting}
               onClick={handleMessageSubmit}
             >
-              {isSubmitting ? 'Transmitting Inquiries...' : 'Dispatch Message Ledger'}
+              {isSubmitting ? 'Transmitting Inquiries...' : 'Dispatch Message'}
             </Button>
           </div>
 
