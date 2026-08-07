@@ -21,10 +21,9 @@ function HistoryCard({ log, onDelete, onEdit, onToast }) {
             {log.tone}
           </span>
           <span className="text-[10px] text-slate-400">
-            {log.createdAt ? new Date(log.createdAt).toLocaleDateString() : "Saved Log"}
-          </span>
-          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded font-mono text-[10px] font-bold bg-emerald-500/10 text-emerald-500 border border-emerald-500/10">
-            👤 User: {log.createdByUsername || 'System Core'}
+            {log.createdAt 
+              ? new Date(log.createdAt).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }) 
+              : "Saved Log"}
           </span>
         </div>
 
@@ -208,7 +207,7 @@ export default function History({ triggerEditItem }) {
         >
           <div className="space-y-4">
             <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-              Are you sure you want to permanently wipe this catalog record from MongoDB cloud storage? This action cannot be reversed.
+              Are you sure you want to permanently wipe this catalog record from Saved Logs storage? This action cannot be reversed.
             </p>
             <div className="flex justify-end gap-3 pt-2">
               <Button variant="outline" size="sm" onClick={() => setIsDeleteModalOpen(false)}>Cancel</Button>
