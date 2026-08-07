@@ -13,12 +13,14 @@ export default function Footer() {
   ];
 
   const techStackItems = [
-    'React Architecture',
+    'React & Vite SPA',
     'Tailwind CSS Engine',
-    'MongoDB Atlas Cluster',
-    'Gemini AI Core',
+    'Express REST API',
+    'MongoDB Cloud Atlas',
+    'Google Gemini AI Core',
     'Vercel Deployment',
-    'Render Cloud Instance'
+    'Render Cloud Instance',
+    'JWT & Google OAuth'
   ];
 
   return (
@@ -32,7 +34,7 @@ export default function Footer() {
             </span>
           </div>
           <p className="text-slate-500 leading-relaxed max-w-sm">
-            Automated marketing optimization hub tailored explicitly for regional food processing micro-enterprises to scale their catalog visibility across modern marketplaces.
+            Smart descriptor & variation engine tailored for HimShakti regional food processing micro-enterprises to automate e-commerce catalog generation.
           </p>
         </div>
 
@@ -72,10 +74,10 @@ export default function Footer() {
       <div className="w-full border-t border-slate-900/60 py-4 bg-slate-950/40">
         <div className="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-slate-600 text-[11px]">
           <div>
-            &copy; {currentYear} HimShakti Food Processing Systems Unit. All rights reserved.
+            &copy; {currentYear} ShaktiScribe — HimShakti Food Processing Systems Unit. All rights reserved.
           </div>
           <div className="font-mono text-slate-700">
-            Infrastructure v1.0.4 stable
+            Live Production Build v2.0.0 (Vercel & Render)
           </div>
         </div>
       </div>
