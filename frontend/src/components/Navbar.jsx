@@ -65,10 +65,16 @@ export default function Navbar({ theme, setTheme, authState, onLogout }) {
 
             <button
               onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-              className="p-2 text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white text-sm cursor-pointer"
+              className="flex items-center gap-2 px-2.5 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-emerald-500/50 transition-all cursor-pointer group"
               title="Toggle Layout Theme State"
             >
-              {theme === 'dark' ? '☀️ Light' : '🌙 Dark'}
+              <div className={`w-8 h-4 rounded-full p-0.5 transition-colors duration-300 flex items-center ${theme === 'dark' ? 'bg-emerald-500' : 'bg-slate-300'}`}>
+                <div className={`w-3 h-3 rounded-full bg-white shadow-sm transition-transform duration-300 transform ${theme === 'dark' ? 'translate-x-4' : 'translate-x-0'}`} />
+              </div>
+
+              <span className="text-xs font-bold text-slate-700 dark:text-slate-200 select-none">
+                {theme === 'dark' ? '☀️Light' : '🌙Dark'}
+              </span>
             </button>
 
             {/* Desktop Auth Button */}
@@ -98,7 +104,7 @@ export default function Navbar({ theme, setTheme, authState, onLogout }) {
                   onClick={() => navigate('/login')}
                   className="text-xs font-bold uppercase tracking-wider shadow-sm"
                 >
-                  🔑 Staff Portal
+                  🔑 Login Portal
                 </Button>
               )}
             </div>
@@ -190,7 +196,7 @@ export default function Navbar({ theme, setTheme, authState, onLogout }) {
                     }}
                     className="w-full text-xs font-bold uppercase tracking-wider"
                   >
-                    🔑 Staff Portal
+                    🔑 Login Portal
                   </Button>
                 )}
               </div>
